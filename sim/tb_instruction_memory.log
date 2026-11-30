@@ -1,0 +1,16 @@
+WARNING: ..\rtl\instruction_memory.v:19: $readmemh(program.hex): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile ../sim/tb_instruction_memory.vcd opened for output.
+ok   addr 0 -> 00500093
+ok   addr 4 -> 00300113
+ok   addr 8 -> 00000013
+ok   addr 20 -> 002081b3
+ok   addr 24 -> 40208233
+ok   addr 40 -> 00302023
+ok   addr 44 -> 00002403
+ok   addr 56 -> 00000013
+ok   addr 60 -> 00000013
+ok   addr 252 -> 00000013
+ok   addr 256 -> 00500093
+ok   addr 1 -> 00500093
+PASS: tb_instruction_memory
+..\tb\tb_instruction_memory.v:41: $finish called at 12000 (1ps)

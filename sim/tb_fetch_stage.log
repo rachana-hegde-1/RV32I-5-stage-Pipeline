@@ -1,0 +1,26 @@
+WARNING: ..\rtl\instruction_memory.v:19: $readmemh(program.hex): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile ../sim/tb_fetch_stage.vcd opened for output.
+WARNING: ..\tb\tb_fetch_stage.v:27: $readmemh(program.hex): Not enough words in the file for the requested range [0:63].
+ok   reset: pc=0, IF/ID bubble
+ok   cycle  1: pc=  4  IF/ID holds word  0 = 00500093
+ok   cycle  2: pc=  8  IF/ID holds word  1 = 00300113
+ok   cycle  3: pc= 12  IF/ID holds word  2 = 00000013
+ok   cycle  4: pc= 16  IF/ID holds word  3 = 00000013
+ok   cycle  5: pc= 20  IF/ID holds word  4 = 00000013
+ok   cycle  6: pc= 24  IF/ID holds word  5 = 002081b3
+ok   cycle  7: pc= 28  IF/ID holds word  6 = 40208233
+ok   cycle  8: pc= 32  IF/ID holds word  7 = 0020f2b3
+ok   cycle  9: pc= 36  IF/ID holds word  8 = 0020e333
+ok   cycle 10: pc= 40  IF/ID holds word  9 = 0020c3b3
+ok   cycle 11: pc= 44  IF/ID holds word 10 = 00302023
+ok   cycle 12: pc= 48  IF/ID holds word 11 = 00002403
+ok   cycle 13: pc= 52  IF/ID holds word 12 = 00000013
+ok   cycle 14: pc= 56  IF/ID holds word 13 = 00000013
+ok   cycle 15: pc= 60  IF/ID holds word 14 = 00000013
+ok   cycle 16: pc= 64  IF/ID holds word 15 = 00000013
+ok   cycle 17: pc= 68  IF/ID holds word 16 = 00000013
+ok   cycle 18: pc= 72  IF/ID holds word 17 = 00000013
+ok   cycle 19: pc= 76  IF/ID holds word 18 = 00000013
+ok   cycle 20: pc= 80  IF/ID holds word 19 = 00000013
+PASS: tb_fetch_stage
+..\tb\tb_fetch_stage.v:52: $finish called at 216000 (1ps)

@@ -1,0 +1,9 @@
+VCD info: dumpfile ../sim/tb_program_counter.vcd opened for output.
+ok    1st reset edge : pc_out = 00000000
+ok    2nd reset edge : pc_out = 00000000
+ok    4              : pc_out = 00000004
+ok    8              : pc_out = 00000008
+ok    252            : pc_out = 000000fc
+ok   run reset       : pc_out = 00000000
+PASS: tb_program_counter
+..\tb\tb_program_counter.v:46: $finish called at 56000 (1ps)

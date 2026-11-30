@@ -1,0 +1,9 @@
+VCD info: dumpfile ../sim/tb_if_id_register.vcd opened for output.
+ok   er reset            : pc=00000000 ins=00000000
+ok   uts set, no edge yet: pc=00000000 ins=00000000
+ok   ptured word 0       : pc=00000000 ins=00500093
+ok   lds until the edge  : pc=00000000 ins=00500093
+ok   ptured word 1       : pc=00000004 ins=00300113
+ok   set clears          : pc=00000000 ins=00000000
+PASS: tb_if_id_register
+..\tb\tb_if_id_register.v:48: $finish called at 36000 (1ps)
