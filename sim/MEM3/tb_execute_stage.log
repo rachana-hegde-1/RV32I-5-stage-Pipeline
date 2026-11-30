@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/tb_execute_stage.vcd opened for output.
+tb_execute_stage: 6038 checks, 0 errors
+tb_execute_stage: PASS
+tb/tb_execute_stage.v:244: $finish called at 30236000 (1ps)

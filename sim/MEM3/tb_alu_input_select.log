@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_alu_input_select.vcd opened for output.
+tb_alu_input_select: PASS
+tb/tb_alu_input_select.v:39: $finish called at 509000 (1ps)
