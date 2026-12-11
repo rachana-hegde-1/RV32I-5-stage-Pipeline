@@ -1,0 +1,32 @@
+ERROR: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh: Unable to open program.hex for reading.
+VCD info: dumpfile sim/tb_mem_wb_register.vcd opened for output.
+==== tb_mem_wb_register ====
+-- reset (rst = 1) clears every field, even with all-ones inputs --
+  ok    after 1 reset clock : alu=00000000 mem=00000000 rd=x0 wen=0 m2r=0
+  ok    reset held 2nd clock : alu=00000000 mem=00000000 rd=x0 wen=0 m2r=0
+-- release reset: the next rising edge captures the inputs --
+  ok    capture after reset release : alu=12345678 mem=9abcdef0 rd=x17 wen=1 m2r=0
+-- outputs hold between clock edges --
+  ok    inputs changed, outputs still old : alu=12345678 mem=9abcdef0 rd=x17 wen=1 m2r=0
+  ok    new values after the edge : alu=aaaaaaaa mem=55555555 rd=x3 wen=0 m2r=1
+-- reset is synchronous (no effect before the clock edge) --
+  ok    rst raised, outputs not cleared yet : alu=aaaaaaaa mem=55555555 rd=x3 wen=0 m2r=1
+  ok    cleared at the rising edge : alu=00000000 mem=00000000 rd=x0 wen=0 m2r=0
+  ok    first edge after release captures inputs : alu=aaaaaaaa mem=55555555 rd=x3 wen=0 m2r=1
+-- reset has priority over new data for several cycles --
+  ok    outputs stayed 0 for 4 reset cycles while the inputs changed
+-- rd takes every value 0..31 --
+  ok    rd = 0..31 all pass through (with other fields varying)
+-- walking ones on alu_result and mem_data (each checked against the other field) --
+  ok    64 captures: every bit of both 32-bit fields passes
+-- all four reg_write_en / mem_to_reg_sel combinations --
+  ok    wen=0 m2r=0 : alu=00000001 mem=00000002 rd=x4 wen=0 m2r=0
+  ok    wen=0 m2r=1 : alu=00000001 mem=00000002 rd=x4 wen=0 m2r=1
+  ok    wen=1 m2r=0 : alu=00000001 mem=00000002 rd=x4 wen=1 m2r=0
+  ok    wen=1 m2r=1 : alu=00000001 mem=00000002 rd=x4 wen=1 m2r=1
+-- 300 random cycles with random resets (scoreboard compares every cycle) --
+  ok    random stream matches the reference model
+
+scoreboard: 413 cycles compared against the reference model, 0 mismatches
+PASS  tb_mem_wb_register  (112 directed checks + 413 scoreboard cycles, 0 errors)
+tb\MEM4\tb_mem_wb_register.v:222: $finish called at 4130000 (1ps)
