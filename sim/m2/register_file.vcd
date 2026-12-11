@@ -1,0 +1,134 @@
+$date
+	Thu Dec 10 23:19:15 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_register_file $end
+$var wire 32 ! rs2_data_out [31:0] $end
+$var wire 32 " rs1_data_out [31:0] $end
+$var reg 1 # clk $end
+$var reg 5 $ rd_addr_in [4:0] $end
+$var reg 32 % rd_data_in [31:0] $end
+$var reg 1 & reg_write_en_in $end
+$var reg 5 ' rs1_addr_in [4:0] $end
+$var reg 5 ( rs2_addr_in [4:0] $end
+$var reg 1 ) rst $end
+$var integer 32 * fail_count [31:0] $end
+$var integer 32 + pass_count [31:0] $end
+$scope module DUT $end
+$var wire 1 # clk $end
+$var wire 5 , rd_addr_in [4:0] $end
+$var wire 32 - rd_data_in [31:0] $end
+$var wire 1 & reg_write_en_in $end
+$var wire 5 . rs1_addr_in [4:0] $end
+$var wire 5 / rs2_addr_in [4:0] $end
+$var wire 1 ) rst $end
+$var wire 32 0 rs2_data_out [31:0] $end
+$var wire 32 1 rs1_data_out [31:0] $end
+$var integer 32 2 i [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx 2
+b0 1
+b0 0
+b0 /
+b0 .
+b0 -
+b0 ,
+b0 +
+b0 *
+1)
+b0 (
+b0 '
+0&
+b0 %
+b0 $
+0#
+b0 "
+b0 !
+$end
+#5000
+b100000 2
+1#
+#10000
+0#
+#15000
+b100000 2
+1#
+#20000
+1&
+b10010001101000101011001111000 %
+b10010001101000101011001111000 -
+b1 $
+b1 ,
+0)
+0#
+#25000
+1#
+#26000
+b10010001101000101011001111000 "
+b10010001101000101011001111000 1
+b1 '
+b1 .
+0&
+#27000
+b1 +
+#30000
+1&
+b10101011110011011110111100010010 %
+b10101011110011011110111100010010 -
+b10 $
+b10 ,
+0#
+#35000
+1#
+#36000
+b10101011110011011110111100010010 !
+b10101011110011011110111100010010 0
+b10 (
+b10 /
+0&
+#37000
+b10 +
+#38000
+b11 +
+#40000
+1&
+b11111111111111111111111111111111 %
+b11111111111111111111111111111111 -
+b0 $
+b0 ,
+0#
+#45000
+1#
+#46000
+b0 "
+b0 1
+b0 '
+b0 .
+0&
+#47000
+b100 +
+#50000
+b1010101010101010101010101010101 %
+b1010101010101010101010101010101 -
+b11 $
+b11 ,
+0#
+#55000
+1#
+#56000
+b11 '
+b11 .
+#57000
+b101 +
