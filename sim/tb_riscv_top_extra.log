@@ -1,0 +1,74 @@
+WARNING: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh(program/program_extra.hex): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile sim/tb_riscv_top_extra.vcd opened for output.
+==== RV32I 5-stage pipeline: tb_riscv_top_extra ====
+[reset released]
+cyc  1 | PC=00000000 | IF/ID=00000000 | WB: -
+cyc  2 | PC=00000004 | IF/ID=06400093 | WB: -
+cyc  3 | PC=00000008 | IF/ID=ff900113 | WB: -
+cyc  4 | PC=0000000c | IF/ID=7ff00193 | WB: -
+cyc  5 | PC=00000010 | IF/ID=80000213 | WB: x1 <= 0x00000064
+cyc  6 | PC=00000014 | IF/ID=00000013 | WB: x2 <= 0xfffffff9
+cyc  7 | PC=00000018 | IF/ID=00000013 | WB: x3 <= 0x000007ff
+cyc  8 | PC=0000001c | IF/ID=00000013 | WB: x4 <= 0xfffff800
+cyc  9 | PC=00000020 | IF/ID=0020a423 | WB: -
+cyc 10 | PC=00000024 | IF/ID=0080a283 | WB: -
+cyc 11 | PC=00000028 | IF/ID=fe30ae23 | WB: -
+cyc 12 | PC=0000002c | IF/ID=0040a023 | WB: -
+cyc 13 | PC=00000030 | IF/ID=ffc0a303 | WB: x5 <= 0xfffffff9
+cyc 14 | PC=00000034 | IF/ID=0000a383 | WB: -
+cyc 15 | PC=00000038 | IF/ID=00310433 | WB: -
+cyc 16 | PC=0000003c | IF/ID=403104b3 | WB: x6 <= 0x000007ff
+cyc 17 | PC=00000040 | IF/ID=0041c533 | WB: x7 <= 0xfffff800
+cyc 18 | PC=00000044 | IF/ID=0041f5b3 | WB: x8 <= 0x000007f8
+cyc 19 | PC=00000048 | IF/ID=0041e633 | WB: x9 <= 0xfffff7fa
+cyc 20 | PC=0000004c | IF/ID=002096b3 | WB: x10 <= 0xffffffff
+cyc 21 | PC=00000050 | IF/ID=0f01f713 | WB: x11 <= 0x00000000
+cyc 22 | PC=00000054 | IF/ID=123457b7 | WB: x12 <= 0xffffffff
+cyc 23 | PC=00000058 | IF/ID=00108863 | WB: -
+cyc 24 | PC=0000005c | IF/ID=4020d833 | WB: -
+cyc 25 | PC=00000060 | IF/ID=00500013 | WB: -
+cyc 26 | PC=00000064 | IF/ID=00000013 | WB: -
+cyc 27 | PC=00000068 | IF/ID=00000013 | WB: -
+cyc 28 | PC=0000006c | IF/ID=00000013 | WB: -
+cyc 29 | PC=00000070 | IF/ID=001008b3 | WB: -
+cyc 30 | PC=00000074 | IF/ID=00000013 | WB: -
+cyc 31 | PC=00000078 | IF/ID=00000013 | WB: -
+cyc 32 | PC=0000007c | IF/ID=00000013 | WB: x17 <= 0x00000064
+cyc 33 | PC=00000080 | IF/ID=00000013 | WB: -
+cyc 34 | PC=00000084 | IF/ID=00000013 | WB: -
+cyc 35 | PC=00000088 | IF/ID=00000013 | WB: -
+cyc 36 | PC=0000008c | IF/ID=00000013 | WB: -
+cyc 37 | PC=00000090 | IF/ID=00000013 | WB: -
+cyc 38 | PC=00000094 | IF/ID=00000013 | WB: -
+cyc 39 | PC=00000098 | IF/ID=00000013 | WB: -
+cyc 40 | PC=0000009c | IF/ID=00000013 | WB: -
+
+---- Final checks ----
+  ok    program loaded (mem[0]) : 0x06400093
+  ok    x1  addi 100 : 0x00000064
+  ok    x2  addi -7 : 0xfffffff9
+  ok    x3  addi 2047 : 0x000007ff
+  ok    x4  addi -2048 : 0xfffff800
+  ok    x5  lw 8(x1), right after sw : 0xfffffff9
+  ok    x6  lw -4(x1) : 0x000007ff
+  ok    x7  lw 0(x1) : 0xfffff800
+  ok    x8  add -7 + 2047 : 0x000007f8
+  ok    x9  sub -7 - 2047 : 0xfffff7fa
+  ok    x10 xor : 0xffffffff
+  ok    x11 and : 0x00000000
+  ok    x12 or : 0xffffffff
+  ok    x13 sll ignored : 0x00000000
+  ok    x14 andi ignored : 0x00000000
+  ok    x15 lui ignored : 0x00000000
+  ok    x16 sra ignored : 0x00000000
+  ok    x17 add x0 + x1 (x0 reads 0) : 0x00000064
+  ok    x0  write ignored : 0x00000000
+  ok    S-type imm of sw -4(x1) : 0xfffffffc
+  ok    dmem[27] sw 8(x1) : 0xfffffff9
+  ok    dmem[24] sw -4(x1) : 0x000007ff
+  ok    dmem[25] sw 0(x1) : 0xfffff800
+  ok    PC = 4 per cycle (beq ignored) : 0x000000a0
+  ok    register write-back count : 0x0000000d
+
+PASS  tb_riscv_top_extra  (all checks passed)
+tb\tb_riscv_top_extra.v:137: $finish called at 416000 (1ps)

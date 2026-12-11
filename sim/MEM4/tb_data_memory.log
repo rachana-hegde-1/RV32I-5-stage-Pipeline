@@ -1,0 +1,43 @@
+ERROR: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh: Unable to open program.hex for reading.
+VCD info: dumpfile sim/tb_data_memory.vcd opened for output.
+==== tb_data_memory ====
+-- read disabled returns 0, even though the memory is still unwritten --
+  ok    mem_read_en = 0 -> read_data_out is 0 : [0x00000000] = 0x00000000
+-- basic store and load (incl. the last word, address 252) --
+  ok    word 0 : [0x00000000] = 0x11111111
+  ok    word 1 : [0x00000004] = 0x22222222
+  ok    word 2 : [0x00000008] = 0xdeadbeef
+  ok    word 63 (last) : [0x000000fc] = 0x0000ffff
+  ok    stored in array 'mem' (spec name) : mem[0] = 0x11111111
+  ok    last array entry : mem[63] = 0x0000ffff
+-- all 64 words: write a distinct value to each, then read all back --
+  ok    64 words stored and read back, no aliasing between words
+-- byte offset addr_in[1:0] is ignored --
+  ok    address 20 (offset 0) : [0x00000014] = 0x5f5f1731
+  ok    address 21 (offset 1) : [0x00000015] = 0x5f5f1731
+  ok    address 22 (offset 2) : [0x00000016] = 0x5f5f1731
+  ok    address 23 (offset 3) : [0x00000017] = 0x5f5f1731
+-- upper address bits addr_in[31:8] are ignored --
+  ok    address 0x114 aliases word 5 : [0x00000114] = 0x5f5f1731
+  ok    address 0xFFFFFF14 aliases word 5 : [0xffffff14] = 0x5f5f1731
+  ok    store via 0x208, load via 0x008 : [0x00000008] = 0xa1a1a1a1
+  ok    word 2 holds the aliased store : mem[2] = 0xa1a1a1a1
+-- mem_write_en = 0: nothing is written --
+  ok    word 7 unchanged after 3 clocks, write disabled : [0x0000001c] = 0x5d5d1533
+-- the write is synchronous: old data before the rising edge, new data after --
+  ok    1 ns before the rising edge: still old data : [0x00000024] = 0x53531b3d
+  ok    1 ns after the rising edge: new data : [0x00000024] = 0xfeedc0de
+-- mem_read_en gates the read (combinational) --
+  ok    read disabled although the word holds data : [0x00000024] = 0x00000000
+  ok    read enabled again : [0x00000024] = 0xfeedc0de
+-- overwriting a word, including with 0 and all ones --
+  ok    second store wins (all ones) : [0x00000028] = 0xffffffff
+  ok    storing 0 reads back 0 (not X) : [0x00000028] = 0x00000000
+-- preload by hierarchical access (as the spec allows) --
+  ok    dut.mem[20] preloaded, read at address 80 : [0x00000050] = 0xcafebabe
+-- parameter ADDR_BITS = 2 (4-word memory) --
+  ok    64-word memory: address 0 keeps its data : [0x00000000] = 0x0a0a0a0a
+  ok    4-word memory: address 16 aliases word 0 : [0x00000000] = 0x0b0b0b0b
+
+PASS  tb_data_memory  (89 checks, 0 errors)
+tb\MEM4\tb_data_memory.v:214: $finish called at 1631000 (1ps)
