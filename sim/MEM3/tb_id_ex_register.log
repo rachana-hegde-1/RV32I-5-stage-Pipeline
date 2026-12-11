@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_id_ex_register.vcd opened for output.
+tb_id_ex_register: PASS
+tb/tb_id_ex_register.v:93: $finish called at 2086000 (1ps)
