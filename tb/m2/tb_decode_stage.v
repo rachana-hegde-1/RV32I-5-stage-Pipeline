@@ -131,7 +131,7 @@ module tb_decode_integration;
     endtask
 
     initial begin
-        $dumpfile("decode_integration.vcd");
+        $dumpfile("sim/m2/decode_integration.vcd");
         $dumpvars(0, tb_decode_integration);
         clk = 0;
         rst = 1;

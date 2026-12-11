@@ -26,7 +26,7 @@ module tb_if_id_register;
     endtask
 
     initial begin
-        $dumpfile("../sim/tb_if_id_register.vcd");
+        $dumpfile("sim/m1/tb_if_id_register.vcd");
         $dumpvars(0, tb_if_id_register);
         errors = 0; rst = 1'b1; pc_in = 32'h0; instruction_in = 32'h0;
 

@@ -8,7 +8,7 @@ module tb_fetch_stage;
 
     program_counter    u_pc     (.clk(clk), .rst(rst), .next_pc_in(next_pc_out), .pc_out(pc_out));
     pc_adder           u_pc_adder (.pc_in(pc_out), .next_pc_out(next_pc_out));
-    instruction_memory u_imem   (.pc_in(pc_out), .instruction_out(instruction_out));
+    instruction_memory #(.INIT_FILE("program/program.hex")) u_imem   (.pc_in(pc_out), .instruction_out(instruction_out));
     if_id_register     u_if_id  (.clk(clk), .rst(rst),
                                  .pc_in(pc_out), .instruction_in(instruction_out),
                                  .pc_out(ifid_pc_out), .instruction_out(ifid_instruction_out));
@@ -20,11 +20,11 @@ module tb_fetch_stage;
     integer    i, k, errors;
 
     initial begin
-        $dumpfile("../sim/tb_fetch_stage.vcd");
+        $dumpfile("sim/m1/tb_fetch_stage.vcd");
         $dumpvars(0, tb_fetch_stage);
         errors = 0;
         for (i = 0; i < 64; i = i + 1) expected[i] = 32'h00000013;
-        $readmemh("program.hex", expected);
+        $readmemh("program/program.hex", expected);
 
         rst = 1'b1;
         repeat (2) @(posedge clk);

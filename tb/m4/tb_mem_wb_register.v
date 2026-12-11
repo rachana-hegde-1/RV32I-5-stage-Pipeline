@@ -128,7 +128,7 @@ module tb_mem_wb_register;
 
     // ---- test sequence -------------------------------------------------------
     initial begin
-        $dumpfile("sim/tb_mem_wb_register.vcd");
+        $dumpfile("sim/m4/tb_mem_wb_register.vcd");
         $dumpvars(0, tb_mem_wb_register);
         $display("==== tb_mem_wb_register ====");
 

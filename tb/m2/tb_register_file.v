@@ -26,7 +26,7 @@ module tb_register_file;
 
     always #5 clk = ~clk;
     initial begin
-        $dumpfile("register_file.vcd");
+        $dumpfile("sim/m2/register_file.vcd");
         $dumpvars(0, tb_register_file);
 
         pass_count = 0;

@@ -64,7 +64,7 @@ module control_unit_tb;
     // TEST SEQUENCE
 
     initial begin
-$dumpfile("control_unit.vcd");
+$dumpfile("sim/m2/control_unit.vcd");
 $dumpvars(0, control_unit_tb);
         // R-TYPE: ADD
         opcode_in = 7'b0110011;

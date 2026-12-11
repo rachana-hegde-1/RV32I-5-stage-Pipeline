@@ -25,7 +25,7 @@ module tb_instruction_decoder_tb;
 
     initial begin
 
-        $dumpfile("instruction_decoder.vcd");
+        $dumpfile("sim/m2/instruction_decoder.vcd");
         $dumpvars(0, tb_instruction_decoder_tb);
 
         passed = 0;

@@ -1,5 +1,5 @@
 $date
-	Mon Nov 30 09:49:21 2026
+	Fri Dec 11 18:18:04 2026
 $end
 $version
 	Icarus Verilog
@@ -31,7 +31,7 @@ $var wire 32 / instruction_out [31:0] $end
 $var wire 32 0 pc_in [31:0] $end
 $var parameter 32 1 ADDR_BITS $end
 $var parameter 38 2 DEPTH $end
-$var parameter 88 3 INIT_FILE $end
+$var parameter 152 3 INIT_FILE $end
 $var integer 32 4 i [31:0] $end
 $upscope $end
 $scope module u_pc $end
@@ -48,7 +48,7 @@ $upscope $end
 $enddefinitions $end
 $comment Show the parameter values. $end
 $dumpall
-b111000001110010011011110110011101110010011000010110110100101110011010000110010101111000 3
+b1110000011100100110111101100111011100100110000101101101001011110111000001110010011011110110011101110010011000010110110100101110011010000110010101111000 3
 b1000000 2
 b110 1
 $end

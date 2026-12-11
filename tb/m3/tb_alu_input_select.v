@@ -21,7 +21,7 @@ module tb_alu_input_select;
     endtask
 
     initial begin
-        $dumpfile("sim/tb_alu_input_select.vcd"); $dumpvars(0, tb_alu_input_select);
+        $dumpfile("sim/m3/tb_alu_input_select.vcd"); $dumpvars(0, tb_alu_input_select);
         errors = 0;
         check(32'hAAAA0001, 32'h0000BBBB, 1'b0);   // R-type -> rs2
         check(32'hAAAA0001, 32'h0000BBBB, 1'b1);   // I/S    -> immediate

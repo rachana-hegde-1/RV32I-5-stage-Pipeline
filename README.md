@@ -10,7 +10,8 @@ RTL-to-GDSII of a 5-stage RV32I processor. Instruction subset: ADD, SUB, ADDI, A
 | Samia | Memory, Write-Back | data_memory, mem_wb_register, write_back_logic |
 | Shared | | riscv_top, tb_riscv_top, synthesis, physical design |
 
-Folders: rtl/ (design), tb/ (testbenches), program/ (program.hex, program_extra.hex), sim/ (logs and waveforms), synth/ (Phase B scripts and reports).
+Folders: rtl/ (design), tb/m1-m4 and sim/m1-m4 (per-member tests and results), tb/ and sim/ (top-level tests), program/ (program.hex, program_extra.hex), synth/ (Phase B scripts and reports).
+
 
 Naming follows the team Interface Specification v1.2.
 
