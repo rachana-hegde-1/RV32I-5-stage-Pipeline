@@ -6,7 +6,7 @@ module tb_instruction_memory;
     wire [31:0] instruction_out;
     integer     errors;
 
-    instruction_memory dut (.pc_in(pc_in), .instruction_out(instruction_out));
+    instruction_memory #(.INIT_FILE("program/program.hex")) dut (.pc_in(pc_in), .instruction_out(instruction_out));
 
     task check(input [31:0] addr, input [31:0] expected);
         begin
@@ -21,7 +21,7 @@ module tb_instruction_memory;
     endtask
 
     initial begin
-        $dumpfile("../sim/tb_instruction_memory.vcd");
+        $dumpfile("sim/m1/tb_instruction_memory.vcd");
         $dumpvars(0, tb_instruction_memory);
         errors = 0;
         check(32'd0,   32'h00500093);

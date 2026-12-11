@@ -43,7 +43,7 @@ module tb_id_ex_register;
     endtask
 
     initial begin
-        $dumpfile("sim/tb_id_ex_register.vcd"); $dumpvars(0, tb_id_ex_register);
+        $dumpfile("sim/m3/tb_id_ex_register.vcd"); $dumpvars(0, tb_id_ex_register);
         errors = 0;
         rst = 1; rs1_d = 32'hFFFFFFFF; rs2_d = 32'hFFFFFFFF; imm = 32'hFFFFFFFF;
         rd = 5'h1F; actl = 4'hF; src = 1; mr = 1; mw = 1; rw = 1; m2r = 1;

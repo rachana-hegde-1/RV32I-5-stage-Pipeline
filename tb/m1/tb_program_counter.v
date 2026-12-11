@@ -24,7 +24,7 @@ module tb_program_counter;
     endtask
 
     initial begin
-        $dumpfile("../sim/tb_program_counter.vcd");
+        $dumpfile("sim/m1/tb_program_counter.vcd");
         $dumpvars(0, tb_program_counter);
         errors = 0; rst = 1'b1; next_pc_in = 32'h0000_0004;
 

@@ -178,7 +178,7 @@ module tb_execute_stage;
     reg [31:0] ra, rb, rimm; reg [4:0] rrd;
 
     initial begin
-        $dumpfile("sim/tb_execute_stage.vcd"); $dumpvars(0, tb_execute_stage);
+        $dumpfile("sim/m3/tb_execute_stage.vcd"); $dumpvars(0, tb_execute_stage);
         errors = 0; checks = 0;
         c1_v = 0; c2_v = 0; e_valid = 0;
         rs1_data_out = 0; rs2_data_out = 0; immediate_out = 0; rd_out = 0;

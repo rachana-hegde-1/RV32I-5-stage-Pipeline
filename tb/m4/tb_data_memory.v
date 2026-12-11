@@ -120,7 +120,7 @@ module tb_data_memory;
 
     // ---- test sequence -------------------------------------------------------
     initial begin
-        $dumpfile("sim/tb_data_memory.vcd");
+        $dumpfile("sim/m4/tb_data_memory.vcd");
         $dumpvars(0, tb_data_memory);
         $display("==== tb_data_memory ====");
 

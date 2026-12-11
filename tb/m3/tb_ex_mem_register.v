@@ -37,7 +37,7 @@ module tb_ex_mem_register;
     endtask
 
     initial begin
-        $dumpfile("sim/tb_ex_mem_register.vcd"); $dumpvars(0, tb_ex_mem_register);
+        $dumpfile("sim/m3/tb_ex_mem_register.vcd"); $dumpvars(0, tb_ex_mem_register);
         errors = 0;
         rst = 1; alu_res = 32'hFFFFFFFF; st_data = 32'hFFFFFFFF; rd = 5'h1F;
         mr = 1; mw = 1; rw = 1; m2r = 1;

@@ -39,7 +39,7 @@ module tb_alu;
     endtask
 
     initial begin
-        $dumpfile("sim/tb_alu.vcd"); $dumpvars(0, tb_alu);
+        $dumpfile("sim/m3/tb_alu.vcd"); $dumpvars(0, tb_alu);
         errors = 0; checks = 0;
 
         // ---- the example in the mentor's spec: x1=5, x2=3 ----

@@ -70,7 +70,7 @@ module tb_write_back_logic;
     endtask
 
     initial begin
-        $dumpfile("sim/tb_write_back_logic.vcd");
+        $dumpfile("sim/m4/tb_write_back_logic.vcd");
         $dumpvars(0, tb_write_back_logic);
         $display("==== tb_write_back_logic ====");
 

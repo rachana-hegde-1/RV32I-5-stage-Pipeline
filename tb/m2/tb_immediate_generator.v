@@ -28,7 +28,7 @@ module immediate_generator_tb;
 
     initial begin
 
-        $dumpfile("immediate_generator.vcd");
+        $dumpfile("sim/m2/immediate_generator.vcd");
         $dumpvars(0, immediate_generator_tb);
         // ADDI: positive immediate (+10)
         // opcode = 0010011, immediate = 000000001010
