@@ -1,0 +1,112 @@
+$date
+	Thu Dec 10 23:36:50 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_instruction_decoder_tb $end
+$var wire 5 ! rs2_out [4:0] $end
+$var wire 5 " rs1_out [4:0] $end
+$var wire 5 # rd_out [4:0] $end
+$var wire 7 $ opcode_out [6:0] $end
+$var wire 7 % funct7_out [6:0] $end
+$var wire 3 & funct3_out [2:0] $end
+$var reg 32 ' instruction_in [31:0] $end
+$var integer 32 ( failed [31:0] $end
+$var integer 32 ) passed [31:0] $end
+$scope module DUT $end
+$var wire 32 * instruction_in [31:0] $end
+$var wire 5 + rs2_out [4:0] $end
+$var wire 5 , rs1_out [4:0] $end
+$var wire 5 - rd_out [4:0] $end
+$var wire 7 . opcode_out [6:0] $end
+$var wire 7 / funct7_out [6:0] $end
+$var wire 3 0 funct3_out [2:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 0
+b0 /
+b110011 .
+b101 -
+b1 ,
+b10 +
+b1000001000001010110011 *
+b0 )
+b0 (
+b1000001000001010110011 '
+b0 &
+b0 %
+b110011 $
+b101 #
+b1 "
+b10 !
+$end
+#10000
+b100000 %
+b100000 /
+b1000000001000001000001010110011 '
+b1000000001000001000001010110011 *
+b1 )
+#20000
+b10011 $
+b10011 .
+b0 %
+b0 /
+b1010 !
+b1010 +
+b101000001000001010010011 '
+b101000001000001010010011 *
+b10 )
+#30000
+b110011 $
+b110011 .
+b111 &
+b111 0
+b10 !
+b10 +
+b1000001111001010110011 '
+b1000001111001010110011 *
+b11 )
+#40000
+b110 &
+b110 0
+b1000001110001010110011 '
+b1000001110001010110011 *
+b100 )
+#50000
+b100 &
+b100 0
+b1000001100001010110011 '
+b1000001100001010110011 *
+b101 )
+#60000
+b11 $
+b11 .
+b10 &
+b10 0
+b1100 !
+b1100 +
+b110000001010001010000011 '
+b110000001010001010000011 *
+b110 )
+#70000
+b100011 $
+b100011 .
+b1100 #
+b1100 -
+b10 !
+b10 +
+b1000001010011000100011 '
+b1000001010011000100011 *
+b111 )
+#80000
+b1000 )
