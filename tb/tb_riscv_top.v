@@ -14,7 +14,7 @@
 // Spec Section 11 names the register array "regs"; the team's register_file
 // currently calls it "registers". Change here, or compile with -DREGS=regs.
 `ifndef REGS
-  `define REGS registers
+  `define REGS regs
 `endif
 
 module tb_riscv_top;

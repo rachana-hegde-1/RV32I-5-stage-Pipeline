@@ -1,0 +1,49 @@
+WARNING: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh(program/program.hex): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile sim/tb_riscv_top.vcd opened for output.
+==== RV32I 5-stage pipeline: tb_riscv_top ====
+[reset] PC=00000000  x1=0  x3=0  (expect 0, 0, 0)
+  ok    PC during reset : 0
+  ok    x1 during reset : 0
+[reset released]
+cyc  1 | PC=00000000 | IF/ID=00000000 | WB: -
+cyc  2 | PC=00000004 | IF/ID=00500093 | WB: -
+cyc  3 | PC=00000008 | IF/ID=00300113 | WB: -
+cyc  4 | PC=0000000c | IF/ID=00000013 | WB: -
+cyc  5 | PC=00000010 | IF/ID=00000013 | WB: x1 <= 5
+cyc  6 | PC=00000014 | IF/ID=00000013 | WB: x2 <= 3
+cyc  7 | PC=00000018 | IF/ID=002081b3 | WB: -
+cyc  8 | PC=0000001c | IF/ID=40208233 | WB: -
+cyc  9 | PC=00000020 | IF/ID=0020f2b3 | WB: -
+cyc 10 | PC=00000024 | IF/ID=0020e333 | WB: x3 <= 8
+cyc 11 | PC=00000028 | IF/ID=0020c3b3 | WB: x4 <= 2
+cyc 12 | PC=0000002c | IF/ID=00302023 | WB: x5 <= 1
+cyc 13 | PC=00000030 | IF/ID=00002403 | WB: x6 <= 7
+cyc 14 | PC=00000034 | IF/ID=00000013 | WB: x7 <= 6
+cyc 15 | PC=00000038 | IF/ID=00000013 | WB: -
+cyc 16 | PC=0000003c | IF/ID=00000013 | WB: x8 <= 8
+cyc 17 | PC=00000040 | IF/ID=00000013 | WB: -
+cyc 18 | PC=00000044 | IF/ID=00000013 | WB: -
+cyc 19 | PC=00000048 | IF/ID=00000013 | WB: -
+cyc 20 | PC=0000004c | IF/ID=00000013 | WB: -
+cyc 21 | PC=00000050 | IF/ID=00000013 | WB: -
+cyc 22 | PC=00000054 | IF/ID=00000013 | WB: -
+cyc 23 | PC=00000058 | IF/ID=00000013 | WB: -
+cyc 24 | PC=0000005c | IF/ID=00000013 | WB: -
+cyc 25 | PC=00000060 | IF/ID=00000013 | WB: -
+
+---- Final checks (spec Section 10.1) ----
+  ok    program loaded (mem[0]) : 5243027
+  ok    x1 : 5
+  ok    x2 : 3
+  ok    x3 = x1 + x2 : 8
+  ok    x4 = x1 - x2 : 2
+  ok    x5 = x1 & x2 : 1
+  ok    x6 = x1 | x2 : 7
+  ok    x7 = x1 ^ x2 : 6
+  ok    dmem[0] (from SW) : 8
+  ok    x8 (from LW) : 8
+  ok    x0 always 0 : 0
+  ok    register write-back count : 8
+
+PASS  tb_riscv_top  (all checks passed)
+tb\tb_riscv_top.v:110: $finish called at 266000 (1ps)
