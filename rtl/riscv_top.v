@@ -51,10 +51,7 @@ module riscv_top (input clk, input rst);
         .rd_addr_in(memwb_rd_out), .rd_data_in(writeback_data_out),
         .reg_write_en_in(memwb_reg_write_en_out),
         .rs1_data_out(rs1_data_out), .rs2_data_out(rs2_data_out));
-    // NOTE: the team's immediate_generator has an extra opcode_in port (spec Section 8 has none).
-    // It is wired to the decoder's opcode_out so ADDI/LW/SW immediates work.
-    immediate_generator u_immgen (.instruction_in(ifid_instruction_out), .opcode_in(opcode_out),
-        .immediate_out(immediate_out));
+    immediate_generator u_immgen (.instruction_in(ifid_instruction_out), .immediate_out(immediate_out));
     control_unit u_control (.opcode_in(opcode_out), .funct3_in(funct3_out), .funct7_in(funct7_out),
         .alu_control_out(ctl_alu_control_out), .alu_src_sel_out(ctl_alu_src_sel_out),
         .mem_read_en_out(ctl_mem_read_en_out), .mem_write_en_out(ctl_mem_write_en_out),

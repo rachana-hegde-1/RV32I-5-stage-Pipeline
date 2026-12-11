@@ -34,7 +34,7 @@
 // ============================================================================
 
 `ifndef REGS
-  `define REGS registers
+  `define REGS regs
 `endif
 
 module tb_riscv_top_extra;
