@@ -1,0 +1,32 @@
+ERROR: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh: Unable to open program.hex for reading.
+VCD info: dumpfile sim/tb_write_back_logic.vcd opened for output.
+==== tb_write_back_logic ====
+-- spec behaviour (alu_result = 8, mem_data = 0xFFFF1234) --
+  ok    R-type/ADDI (sel=0) selects alu_result : sel=0 -> 00000008
+  ok    LW (sel=1) selects mem_data : sel=1 -> ffff1234
+-- fixed patterns --
+  ok    zeros, sel=0 : sel=0 -> 00000000
+  ok    zeros, sel=1 : sel=1 -> 00000000
+  ok    alu all ones, mem zero, sel=0 : sel=0 -> ffffffff
+  ok    alu all ones, mem zero, sel=1 : sel=1 -> 00000000
+  ok    alu zero, mem all ones, sel=0 : sel=0 -> 00000000
+  ok    alu zero, mem all ones, sel=1 : sel=1 -> ffffffff
+  ok    alternating bits, sel=0 : sel=0 -> aaaaaaaa
+  ok    alternating bits, sel=1 : sel=1 -> 55555555
+  ok    sign-bit boundary, sel=0 : sel=0 -> 80000000
+  ok    sign-bit boundary, sel=1 : sel=1 -> 7fffffff
+  ok    both inputs equal, sel=0 : sel=0 -> cafef00d
+  ok    both inputs equal, sel=1 : sel=1 -> cafef00d
+-- walking one / walking zero on every bit of both inputs --
+  ok    128 vectors: all 32 bits of both paths pass
+-- the unselected input must not affect the output --
+  ok    sel=0, mem_data is X (unwritten memory) : sel=0 -> 000000ab
+  ok    sel=1, alu_result is X : sel=1 -> 000000cd
+  ok    16 changes of the unselected input: output unchanged
+-- select toggles with no clock (purely combinational) --
+  ok    output follows the select within 1 ns
+-- 500 random vectors --
+  ok    500 random vectors match the reference mux
+
+PASS  tb_write_back_logic  (668 checks, 0 errors)
+tb\MEM4\tb_write_back_logic.v:149: $finish called at 668000 (1ps)
