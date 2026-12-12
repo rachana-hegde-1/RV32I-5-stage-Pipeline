@@ -5,6 +5,7 @@ module riscv_top (input clk, input rst);
     // Fetch
     wire [31:0] pc_out, next_pc_out, instruction_out;
     wire [31:0] ifid_pc_out, ifid_instruction_out;
+    wire stall_out;
     // Decode
     wire [6:0]  opcode_out, funct7_out;
     wire [4:0]  rd_out, rs1_out, rs2_out;
@@ -36,12 +37,16 @@ module riscv_top (input clk, input rst);
     // Write-back
     wire [31:0] writeback_data_out;
 
+    // ---------------- Hazard Detection ----------------
+    hazard_detection_unit u_hazard (.ifid_instruction_in(ifid_instruction_out), .idex_rd_in(idex_rd_out),
+        .idex_mem_read_en_in(idex_mem_read_en_out), .stall_out(stall_out));
+    
     // ---------------- Fetch (M1) ----------------
-    program_counter u_pc (.clk(clk), .rst(rst), .next_pc_in(next_pc_out), .pc_out(pc_out));
+    program_counter u_pc (.clk(clk), .rst(rst), .stall_in(stall_out), .next_pc_in(next_pc_out), .pc_out(pc_out));
     pc_adder u_pc_adder (.pc_in(pc_out), .next_pc_out(next_pc_out));
     instruction_memory u_imem (.pc_in(pc_out), .instruction_out(instruction_out));
-    if_id_register u_if_id (.clk(clk), .rst(rst), .pc_in(pc_out), .instruction_in(instruction_out),
-        .pc_out(ifid_pc_out), .instruction_out(ifid_instruction_out));
+    if_id_register u_if_id (.clk(clk), .rst(rst), .stall_in(stall_out), .pc_in(pc_out), .instruction_in(instruction_out),
+                            .pc_out(ifid_pc_out), .instruction_out(ifid_instruction_out));
 
     // ---------------- Decode (M2 + M4 control) ----------------
     instruction_decoder u_decoder (.instruction_in(ifid_instruction_out), .opcode_out(opcode_out),
@@ -58,28 +63,37 @@ module riscv_top (input clk, input rst);
         .reg_write_en_out(ctl_reg_write_en_out), .mem_to_reg_sel_out(ctl_mem_to_reg_sel_out));
 
     // ---------------- Execute (M3) ----------------
-    id_ex_register u_id_ex (.clk(clk), .rst(rst),
-        .rs1_data_in(rs1_data_out), .rs2_data_in(rs2_data_out), .immediate_in(immediate_out),
-        .rd_in(rd_out), .alu_control_in(ctl_alu_control_out), .alu_src_sel_in(ctl_alu_src_sel_out),
-        .mem_read_en_in(ctl_mem_read_en_out), .mem_write_en_in(ctl_mem_write_en_out),
-        .reg_write_en_in(ctl_reg_write_en_out), .mem_to_reg_sel_in(ctl_mem_to_reg_sel_out),
-        .rs1_data_out(idex_rs1_data_out), .rs2_data_out(idex_rs2_data_out),
-        .immediate_out(idex_immediate_out), .rd_out(idex_rd_out),
-        .alu_control_out(idex_alu_control_out), .alu_src_sel_out(idex_alu_src_sel_out),
-        .mem_read_en_out(idex_mem_read_en_out), .mem_write_en_out(idex_mem_write_en_out),
-        .reg_write_en_out(idex_reg_write_en_out), .mem_to_reg_sel_out(idex_mem_to_reg_sel_out));
-    alu_input_select u_alu_src (.rs2_data_in(idex_rs2_data_out), .immediate_in(idex_immediate_out),
-        .alu_src_sel_in(idex_alu_src_sel_out), .alu_operand_b_out(alu_operand_b_out));
-    alu u_alu (.operand_a_in(idex_rs1_data_out), .operand_b_in(alu_operand_b_out),
-        .alu_control_in(idex_alu_control_out), .alu_result_out(alu_result_out), .zero_out(zero_out));
-    ex_mem_register u_ex_mem (.clk(clk), .rst(rst),
-        .alu_result_in(alu_result_out), .store_data_in(idex_rs2_data_out), .rd_in(idex_rd_out),
-        .mem_read_en_in(idex_mem_read_en_out), .mem_write_en_in(idex_mem_write_en_out),
-        .reg_write_en_in(idex_reg_write_en_out), .mem_to_reg_sel_in(idex_mem_to_reg_sel_out),
-        .alu_result_out(exmem_alu_result_out), .store_data_out(exmem_store_data_out),
-        .rd_out(exmem_rd_out), .mem_read_en_out(exmem_mem_read_en_out),
-        .mem_write_en_out(exmem_mem_write_en_out), .reg_write_en_out(exmem_reg_write_en_out),
-        .mem_to_reg_sel_out(exmem_mem_to_reg_sel_out));
+id_ex_register u_id_ex (
+    .clk(clk),
+    .rst(rst),
+    .bubble_in(stall_out),
+
+    .rs1_data_in(rs1_data_out),
+    .rs2_data_in(rs2_data_out),
+    .immediate_in(immediate_out),
+
+    .rd_in(rd_out),
+    .alu_control_in(ctl_alu_control_out),
+    .alu_src_sel_in(ctl_alu_src_sel_out),
+
+    .mem_read_en_in(ctl_mem_read_en_out),
+    .mem_write_en_in(ctl_mem_write_en_out),
+    .reg_write_en_in(ctl_reg_write_en_out),
+    .mem_to_reg_sel_in(ctl_mem_to_reg_sel_out),
+
+    .rs1_data_out(idex_rs1_data_out),
+    .rs2_data_out(idex_rs2_data_out),
+    .immediate_out(idex_immediate_out),
+
+    .rd_out(idex_rd_out),
+    .alu_control_out(idex_alu_control_out),
+    .alu_src_sel_out(idex_alu_src_sel_out),
+
+    .mem_read_en_out(idex_mem_read_en_out),
+    .mem_write_en_out(idex_mem_write_en_out),
+    .reg_write_en_out(idex_reg_write_en_out),
+    .mem_to_reg_sel_out(idex_mem_to_reg_sel_out)
+);
 
     // ---------------- Memory (M4) ----------------
     data_memory u_dmem (.clk(clk), .addr_in(exmem_alu_result_out), .write_data_in(exmem_store_data_out),
