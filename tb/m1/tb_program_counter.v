@@ -8,7 +8,7 @@ module tb_program_counter;
     wire [31:0] pc_out;
     integer     errors;
 
-    program_counter dut (.clk(clk), .rst(rst), .next_pc_in(next_pc_in), .pc_out(pc_out));
+    program_counter dut (.clk(clk), .rst(rst), .write_en_in(1'b1), .next_pc_in(next_pc_in), .pc_out(pc_out));
 
     initial clk = 1'b0;
     always  #5 clk = ~clk;
