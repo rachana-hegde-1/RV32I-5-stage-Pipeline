@@ -1,0 +1,10 @@
+ERROR: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh: Unable to open program.hex for reading.
+VCD info: dumpfile sim/m1/tb_pc_if_id_hold.vcd opened for output.
+ok   abled: both load
+ok   abled: both hold
+ok   bled: still hold
+ok   abled: both load
+ok   eld, IF/ID loads
+ok   reset beats hold
+PASS: tb_pc_if_id_hold
+tb\m1\tb_pc_if_id_hold.v:42: $finish called at 66000 (1ps)

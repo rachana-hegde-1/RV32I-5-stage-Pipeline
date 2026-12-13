@@ -1,6 +1,7 @@
-WARNING: ..\rtl\instruction_memory.v:19: $readmemh(program.hex): Not enough words in the file for the requested range [0:63].
-VCD info: dumpfile ../sim/tb_fetch_stage.vcd opened for output.
-WARNING: ..\tb\tb_fetch_stage.v:27: $readmemh(program.hex): Not enough words in the file for the requested range [0:63].
+ERROR: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh: Unable to open program.hex for reading.
+WARNING: C:\projects\rv32i-fetch-stage\rtl\instruction_memory.v:19: $readmemh(program/program.hex): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile sim/m1/tb_fetch_stage.vcd opened for output.
+WARNING: tb\m1\tb_fetch_stage.v:27: $readmemh(program/program.hex): Not enough words in the file for the requested range [0:63].
 ok   reset: pc=0, IF/ID bubble
 ok   cycle  1: pc=  4  IF/ID holds word  0 = 00500093
 ok   cycle  2: pc=  8  IF/ID holds word  1 = 00300113
@@ -23,4 +24,4 @@ ok   cycle 18: pc= 72  IF/ID holds word 17 = 00000013
 ok   cycle 19: pc= 76  IF/ID holds word 18 = 00000013
 ok   cycle 20: pc= 80  IF/ID holds word 19 = 00000013
 PASS: tb_fetch_stage
-..\tb\tb_fetch_stage.v:52: $finish called at 216000 (1ps)
+tb\m1\tb_fetch_stage.v:52: $finish called at 216000 (1ps)
