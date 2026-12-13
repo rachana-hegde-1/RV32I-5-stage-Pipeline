@@ -6,10 +6,10 @@ module tb_fetch_stage;
     wire [31:0] pc_out, next_pc_out, instruction_out;
     wire [31:0] ifid_pc_out, ifid_instruction_out;
 
-    program_counter    u_pc     (.clk(clk), .rst(rst), .next_pc_in(next_pc_out), .pc_out(pc_out));
+    program_counter    u_pc     (.clk(clk), .rst(rst), .write_en_in(1'b1), .next_pc_in(next_pc_out), .pc_out(pc_out));
     pc_adder           u_pc_adder (.pc_in(pc_out), .next_pc_out(next_pc_out));
     instruction_memory #(.INIT_FILE("program/program.hex")) u_imem   (.pc_in(pc_out), .instruction_out(instruction_out));
-    if_id_register     u_if_id  (.clk(clk), .rst(rst),
+    if_id_register     u_if_id  (.clk(clk), .rst(rst), .write_en_in(1'b1),
                                  .pc_in(pc_out), .instruction_in(instruction_out),
                                  .pc_out(ifid_pc_out), .instruction_out(ifid_instruction_out));
 

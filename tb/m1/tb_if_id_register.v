@@ -7,7 +7,7 @@ module tb_if_id_register;
     wire [31:0] pc_out, instruction_out;
     integer     errors;
 
-    if_id_register dut (.clk(clk), .rst(rst),
+    if_id_register dut (.clk(clk), .rst(rst), .write_en_in(1'b1),
                         .pc_in(pc_in), .instruction_in(instruction_in),
                         .pc_out(pc_out), .instruction_out(instruction_out));
 
