@@ -1,11 +1,13 @@
+
 `timescale 1ns/1ps
+
 module tb_forwarding_unit;
+
     reg  [4:0] idex_rs1;
     reg  [4:0] idex_rs2;
 
     reg  [4:0] exmem_rd;
     reg        exmem_reg_write;
-    reg        exmem_mem_read;
 
     reg  [4:0] memwb_rd;
     reg        memwb_reg_write;
@@ -22,7 +24,6 @@ module tb_forwarding_unit;
 
         .exmem_rd(exmem_rd),
         .exmem_reg_write(exmem_reg_write),
-        .exmem_mem_read(exmem_mem_read),
 
         .memwb_rd(memwb_rd),
         .memwb_reg_write(memwb_reg_write),
@@ -64,7 +65,6 @@ module tb_forwarding_unit;
 
         exmem_rd = 5'd0;
         exmem_reg_write = 0;
-        exmem_mem_read = 0;
 
         memwb_rd = 5'd0;
         memwb_reg_write = 0;
@@ -98,22 +98,23 @@ module tb_forwarding_unit;
         check_result(2'b00, 2'b01,
                      "MEM/WB to RS2");
 
-       // 6. EX/MEM priority over MEM/WB
-       exmem_reg_write = 1;
-       memwb_reg_write = 1;
-       exmem_rd = 5'd1;
-       memwb_rd = 5'd2;
-       idex_rs1 = 5'd1;
-       idex_rs2 = 5'd2;
-       check_result(2'b10, 2'b01,
-             "EX/MEM priority over MEM/WB");
+        // 6. EX/MEM priority over MEM/WB for the same source
+        exmem_reg_write = 1;
+        memwb_reg_write = 1;
+        exmem_rd = 5'd1;
+        memwb_rd = 5'd1;
+        idex_rs1 = 5'd1;
+        idex_rs2 = 5'd2;
+        check_result(2'b10, 2'b00,
+                     "EX/MEM priority over MEM/WB");
+
         // 7. Ignore x0 destination
         exmem_rd = 5'd0;
         memwb_rd = 5'd0;
         check_result(2'b00, 2'b00,
                      "Ignore x0 destination");
 
-        // 8. No forwarding when writes disabled
+        // 8. No forwarding when writes are disabled
         exmem_rd = 5'd1;
         memwb_rd = 5'd1;
         exmem_reg_write = 0;
@@ -121,7 +122,7 @@ module tb_forwarding_unit;
         check_result(2'b00, 2'b00,
                      "No forwarding when writes disabled");
 
-        // 9. Simultaneous EX/MEM and MEM/WB forwarding
+        // 9. Simultaneous independent EX/MEM and MEM/WB forwarding
         exmem_reg_write = 1;
         memwb_reg_write = 1;
         exmem_rd = 5'd1;
@@ -131,36 +132,29 @@ module tb_forwarding_unit;
         check_result(2'b10, 2'b01,
                      "Simultaneous EX/MEM and MEM/WB forwarding");
 
-        // 10. EX/MEM load must not forward to RS1
-        exmem_mem_read = 1;
-        memwb_reg_write = 0;
-        idex_rs1 = 5'd1;
-        idex_rs2 = 5'd2;
-        check_result(2'b00, 2'b00,
-                     "Exclude EX/MEM load from RS1 forwarding");
-
-        // 11. EX/MEM load must not forward to RS2
-        idex_rs1 = 5'd2;
-        idex_rs2 = 5'd1;
-        check_result(2'b00, 2'b00,
-                     "Exclude EX/MEM load from RS2 forwarding");
-
-        // 12. MEM/WB fallback when EX/MEM is a load
+        // 10. MEM/WB fallback when EX/MEM does not match
+        exmem_rd = 5'd3;
+        exmem_reg_write = 1;
         memwb_rd = 5'd1;
         memwb_reg_write = 1;
         idex_rs1 = 5'd1;
         idex_rs2 = 5'd2;
         check_result(2'b01, 2'b00,
-                     "MEM/WB fallback when EX/MEM is a load");
+                     "MEM/WB fallback when EX/MEM does not match");
 
-        // 13. EX/MEM non-load forwarding still works
-        exmem_mem_read = 0;
+        // 11. EX/MEM forwarding still works
+        exmem_rd = 5'd1;
+        exmem_reg_write = 1;
+        memwb_reg_write = 0;
+        idex_rs1 = 5'd1;
+        idex_rs2 = 5'd2;
         check_result(2'b10, 2'b00,
-                     "EX/MEM non-load forwarding");
+                     "EX/MEM forwarding");
 
         $display("TEST SUMMARY");
         $display("Passed: %0d", pass_count);
         $display("Failed: %0d", fail_count);
+
         if (fail_count == 0)
             $display("ALL TESTS PASSED!");
         else

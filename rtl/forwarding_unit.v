@@ -4,7 +4,6 @@ module forwarding_unit (
 
     input  wire [4:0] exmem_rd,
     input  wire       exmem_reg_write,
-    input  wire       exmem_mem_read,
 
     input  wire [4:0] memwb_rd,
     input  wire       memwb_reg_write,
@@ -19,9 +18,8 @@ module forwarding_unit (
         forward_b = 2'b00;
 
         // Forwarding for RS1
-        // EX/MEM has priority, but EX/MEM loads are excluded.
+        // EX/MEM has priority over MEM/WB.
         if (exmem_reg_write &&
-            !exmem_mem_read &&
             (exmem_rd != 5'd0) &&
             (exmem_rd == idex_rs1))
             forward_a = 2'b10;
@@ -33,7 +31,6 @@ module forwarding_unit (
 
         // Forwarding for RS2
         if (exmem_reg_write &&
-            !exmem_mem_read &&
             (exmem_rd != 5'd0) &&
             (exmem_rd == idex_rs2))
             forward_b = 2'b10;
