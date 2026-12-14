@@ -1,2 +1,9 @@
 *.vvp
 run_sims.bat
+
+# Generated simulation artifacts
+*.vvp
+*.vcd
+
+# Build outputs
+/build/

@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 module tb_id_ex_register;
 
-    reg clk, rst;
+    reg clk, rst, bubble_in;
 
     reg [31:0] rs1_data_in, rs2_data_in, immediate_in;
     reg [4:0] rs1_addr_in, rs2_addr_in, rd_in;
@@ -23,6 +23,7 @@ module tb_id_ex_register;
     id_ex_register uut (
         .clk(clk),
         .rst(rst),
+        .bubble_in(bubble_in),
 
         .rs1_data_in(rs1_data_in),
         .rs2_data_in(rs2_data_in),
@@ -61,7 +62,7 @@ module tb_id_ex_register;
 
     task check;
         input condition;
-        input [255:0] test_name;
+        input [8*64-1:0] test_name;
         begin
             if (condition === 1'b1) begin
                 $display("PASS: %0s", test_name);
@@ -76,6 +77,7 @@ module tb_id_ex_register;
     initial begin
         clk = 0;
         rst = 1;
+        bubble_in = 0;
 
         rs1_data_in = 0;
         rs2_data_in = 0;
@@ -182,6 +184,31 @@ module tb_id_ex_register;
             "New source addresses captured"
         );
 
+        // 5. Verify that bubble_in clears the entire pipeline register.
+        @(negedge clk);
+        bubble_in = 1;
+
+        @(posedge clk);
+        #1;
+
+        check(
+            rs1_data_out == 0 &&
+            rs2_data_out == 0 &&
+            immediate_out == 0 &&
+            rs1_addr_out == 0 &&
+            rs2_addr_out == 0 &&
+            rd_out == 0 &&
+            alu_control_out == 0 &&
+            alu_src_sel_out == 0 &&
+            mem_read_en_out == 0 &&
+            mem_write_en_out == 0 &&
+            reg_write_en_out == 0 &&
+            mem_to_reg_sel_out == 0,
+            "Bubble clears all data and control outputs"
+        );
+
+        @(negedge clk);
+        bubble_in = 0;
         $display("TEST SUMMARY");
         $display("Passed: %0d", pass_count);
         $display("Failed: %0d", fail_count);
