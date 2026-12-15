@@ -198,7 +198,6 @@ module riscv_top (
 
         .exmem_rd(exmem_rd_out),
         .exmem_reg_write(exmem_reg_write_en_out),
-        .exmem_mem_read(exmem_mem_read_en_out),
 
         .memwb_rd(memwb_rd_out),
         .memwb_reg_write(memwb_reg_write_en_out),
