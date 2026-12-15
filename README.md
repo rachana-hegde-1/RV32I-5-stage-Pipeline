@@ -1,6 +1,6 @@
 # RV32I 5-Stage Pipelined Processor (SIP 4.0)
 
-RTL-to-GDSII of a 5-stage RV32I processor. Instruction subset: ADD, SUB, ADDI, AND, OR, XOR, LW, SW (no branches, no forwarding).
+A 32-bit, five-stage pipelined RISC-V processor implementing the specified RV32I instruction subset: ADD, SUB, ADDI, AND, OR, XOR, LW, and SW. The processor includes EX/MEM and MEM/WB data forwarding, load-use hazard detection, and pipeline stalling. Branch instructions are not implemented.
 
 | Member | Stage | Modules |
 |---|---|---|
