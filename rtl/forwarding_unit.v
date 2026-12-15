@@ -1,3 +1,4 @@
+
 module forwarding_unit (
     input  wire [4:0] idex_rs1,
     input  wire [4:0] idex_rs2,
@@ -18,9 +19,7 @@ module forwarding_unit (
         forward_a = 2'b00;
         forward_b = 2'b00;
 
-        // Forward from EX/MEM only when the instruction is NOT a load.
-        // EX/MEM ALU output for a load is the address, not loaded data.
-        // EX/MEM has priority over MEM/WB.
+        // EX/MEM forwarding has priority, but loads are excluded.
         if (exmem_reg_write &&
             !exmem_mem_read &&
             (exmem_rd != 5'd0) &&
