@@ -14,12 +14,13 @@ module forwarding_unit (
 );
 
     always @(*) begin
-        // Default: use ID/EX register values
+        // Default: use values stored in ID/EX.
         forward_a = 2'b00;
         forward_b = 2'b00;
 
-        // Forwarding for RS1
-        // EX/MEM has priority, but EX/MEM loads are excluded.
+        // Forward from EX/MEM only when the instruction is NOT a load.
+        // EX/MEM ALU output for a load is the address, not loaded data.
+        // EX/MEM has priority over MEM/WB.
         if (exmem_reg_write &&
             !exmem_mem_read &&
             (exmem_rd != 5'd0) &&
@@ -31,7 +32,6 @@ module forwarding_unit (
                  (memwb_rd == idex_rs1))
             forward_a = 2'b01;
 
-        // Forwarding for RS2
         if (exmem_reg_write &&
             !exmem_mem_read &&
             (exmem_rd != 5'd0) &&
