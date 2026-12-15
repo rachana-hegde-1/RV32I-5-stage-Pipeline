@@ -3,6 +3,18 @@ module riscv_top (
     input rst
 );
 
+    // Pipeline and forwarding signals declared before use
+    wire [4:0] memwb_rd_out;
+    wire [31:0] writeback_data_out;
+    wire memwb_reg_write_en_out;
+    wire [4:0] idex_rd_out;
+    wire idex_mem_read_en_out;
+    wire [4:0] exmem_rd_out;
+    wire exmem_reg_write_en_out;
+    wire exmem_mem_read_en_out;
+    wire [31:0] exmem_alu_result_out;
+
+
     // =========================================================
     // FETCH
     // =========================================================
@@ -126,12 +138,10 @@ module riscv_top (
 
     wire [4:0] idex_rs1_addr_out;
     wire [4:0] idex_rs2_addr_out;
-    wire [4:0] idex_rd_out;
 
     wire [3:0] idex_alu_control_out;
 
     wire idex_alu_src_sel_out;
-    wire idex_mem_read_en_out;
     wire idex_mem_write_en_out;
     wire idex_reg_write_en_out;
     wire idex_mem_to_reg_sel_out;
@@ -251,14 +261,10 @@ module riscv_top (
     // EX/MEM PIPELINE REGISTER
     // =========================================================
 
-    wire [31:0] exmem_alu_result_out;
     wire [31:0] exmem_store_data_out;
 
-    wire [4:0] exmem_rd_out;
 
-    wire exmem_mem_read_en_out;
     wire exmem_mem_write_en_out;
-    wire exmem_reg_write_en_out;
     wire exmem_mem_to_reg_sel_out;
 
     ex_mem_register u_ex_mem (
@@ -312,9 +318,7 @@ module riscv_top (
     wire [31:0] memwb_alu_result_out;
     wire [31:0] memwb_mem_data_out;
 
-    wire [4:0] memwb_rd_out;
 
-    wire memwb_reg_write_en_out;
     wire memwb_mem_to_reg_sel_out;
 
     mem_wb_register u_mem_wb (
@@ -342,7 +346,6 @@ module riscv_top (
     // WRITEBACK
     // =========================================================
 
-    wire [31:0] writeback_data_out;
 
     write_back_logic u_wb (
         .alu_result_in(memwb_alu_result_out),
