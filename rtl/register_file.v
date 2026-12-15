@@ -22,12 +22,14 @@ module register_file (
 
     assign rs1_data_out =
         (rs1_addr_in == 5'd0) ? 32'd0 :
+        (reg_write_en_in && (rd_addr_in == rs1_addr_in)) ? rd_data_in :
         regs[rs1_addr_in];
 
     // READ PORT 2
 
     assign rs2_data_out =
         (rs2_addr_in == 5'd0) ? 32'd0 :
+        (reg_write_en_in && (rd_addr_in == rs2_addr_in)) ? rd_data_in :
         regs[rs2_addr_in];
 
     // SYNCHRONOUS WRITE AND RESET

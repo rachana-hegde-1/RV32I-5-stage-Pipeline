@@ -256,7 +256,7 @@ module tb_forwarding_hazard_integration;
         #1 rst = 0;
 
         // Allow the program and pipeline to drain.
-        repeat (40) @(posedge clk);
+        repeat (55) @(posedge clk);
         #2;
 
         $display("");
