@@ -1,6 +1,8 @@
 module riscv_top (
     input clk,
-    input rst
+    input rst,
+    output [31:0] debug_pc_out,
+    output [31:0] debug_writeback_data_out
 );
 
     // Pipeline and forwarding signals declared before use
@@ -353,4 +355,6 @@ module riscv_top (
         .writeback_data_out(writeback_data_out)
     );
 
+    assign debug_pc_out = pc_out;
+    assign debug_writeback_data_out = writeback_data_out;
 endmodule

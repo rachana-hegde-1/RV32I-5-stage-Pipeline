@@ -19,3 +19,26 @@ Run the full processor test from the repo root:
 
     iverilog -g2001 -o sim/top.vvp rtl/*.v tb/tb_riscv_top.v
     vvp sim/top.vvp
+
+## Synthesis (SKY130HD)
+
+The synthesis top module `riscv_top` exposes two debug outputs:
+
+- `debug_pc_out[31:0]`: current processor program counter.
+- `debug_writeback_data_out[31:0]`: register write-back data.
+
+These outputs make internal processor activity observable during synthesis.
+
+The synthesis flow uses:
+- Yosys for synthesis.
+- SKY130HD standard-cell library for technology mapping.
+- `synth/instruction_memory_rom.v` as the synthesis-only instruction ROM fallback.
+- `synth/gen_rom.py` to generate the ROM from `program/program.hex`.
+
+The simulation RTL continues to use `rtl/instruction_memory.v`.
+
+Run the standalone synthesis script from the repository root:
+
+    yosys -s synth/synth.ys
+
+The generated mapped netlist is `synth/riscv_top_sky130.v`.
