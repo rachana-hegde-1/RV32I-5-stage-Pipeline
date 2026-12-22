@@ -1,0 +1,41 @@
+# Read RTL modules
+read_verilog rtl/alu.v
+read_verilog rtl/alu_input_select.v
+read_verilog rtl/control_unit.v
+read_verilog rtl/data_memory.v
+read_verilog rtl/ex_mem_register.v
+read_verilog rtl/forwarding_mux.v
+read_verilog rtl/forwarding_unit.v
+read_verilog rtl/hazard_detection_unit.v
+read_verilog rtl/id_ex_register.v
+read_verilog rtl/if_id_register.v
+read_verilog rtl/immediate_generator.v
+read_verilog rtl/instruction_decoder.v
+read_verilog rtl/mem_wb_register.v
+read_verilog rtl/pc_adder.v
+read_verilog rtl/program_counter.v
+read_verilog rtl/register_file.v
+read_verilog rtl/write_back_logic.v
+read_verilog synth/instruction_memory_rom_extra.v
+read_verilog rtl/riscv_top.v
+
+# Elaborate the processor
+hierarchy -check -top riscv_top
+
+# Generic synthesis
+synth -top riscv_top -noabc
+
+
+# SKY130HD technology mapping
+read_liberty -lib /home/rachanahegde/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+dfflibmap -liberty /home/rachanahegde/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/rachanahegde/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Cleanup and verification
+clean
+check
+
+# Reports and netlist
+stat -liberty /home/rachanahegde/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr synth/riscv_top_sky130_extra.v
