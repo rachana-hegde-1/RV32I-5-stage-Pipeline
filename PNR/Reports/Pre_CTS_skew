@@ -1,0 +1,8 @@
+Clock clk
+   0.00 source latency u_dmem/_2564_/CLK ^
+   0.00 target latency u_mem_wb/_181_/CLK ^
+   0.25 clock uncertainty
+   0.00 CRPR
+--------------
+   0.25 setup skew
+
