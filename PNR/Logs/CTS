@@ -1,0 +1,153 @@
+[INFO ODB-0227] LEF file: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+Design area 150237 um^2 43% utilization.
+wns max -0.04
+tns max -0.04
+worst slack max -0.04
+worst slack min 0.21
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 3432 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 3432.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 15 and max clustering diameter of 66.
+[INFO CTS-0019]  Total number of sinks after clustering: 312.
+[INFO CTS-0024]  Normalized sink region: [(1.23443, 7.0826), (43.0957, 43.5376)].
+[INFO CTS-0025]     Width:  41.8612.
+[INFO CTS-0026]     Height: 36.4550.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 156
+    Sub-region size: 20.9306 X 36.4550
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 78
+    Sub-region size: 20.9306 X 18.2275
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 39
+    Sub-region size: 10.4653 X 18.2275
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 20
+    Sub-region size: 10.4653 X 9.1137
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 10
+    Sub-region size: 5.2327 X 9.1137
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 312.
+[INFO CTS-0018]     Created 349 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 349 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:1, 6:4, 7:2, 8:15, 9:34, 10:61, 11:109, 12:78, 13:31, 14:7, 15:2..
+[INFO CTS-0017]     Max level of the clock tree: 5.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 3708
+[INFO CTS-0100]  Leaf buffers 312
+[INFO CTS-0101]  Average sink wire length 980.65 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Dummy loads inserted 276
+[INFO CTS-0500] Runtime: 1.05s
+[INFO DPL-0006] Core area: 349705.40 um^2
+[INFO DPL-0007] Movable instances area: 155650.53 um^2
+[INFO DPL-0008] Fixed instances area within core: 5754.27 um^2
+[INFO DPL-0009] Utilization: 46.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 13894 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       3343 |       429 |      2887
+        1 |        338 |        38 |       300
+        2 |         46 |         6 |        40
+        3 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 3.
+[INFO DPL-0500] Runtime: 0.07s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                8688
+total displacement       4121.0 u
+average displacement        0.3 u
+max displacement           16.9 u
+original HPWL          293736.4 u
+legalized HPWL         295265.9 u
+delta HPWL                    1 %
+
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 1 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 1 out of 1 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.024 |       -0.0 |      1 | u_ex_mem/_182_/D
+       2* |       0 |       1 |        0 |      0 |     0 |    +0.0% |    0.068 |        0.0 |      1 | u_ex_mem/_182_/D
+       2* |       0 |       1 |        0 |      0 |     0 |    +0.0% |    0.068 |        0.0 |      1 | u_ex_mem/_182_/D
+    final |       0 |       1 |        0 |      0 |     0 |    +0.0% |    0.068 |        0.0 |      0 | u_ex_mem/_182_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 1 instances: 1 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0505] Runtime: 0.33s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.05s
+[INFO DPL-0006] Core area: 349705.40 um^2
+[INFO DPL-0007] Movable instances area: 155655.54 um^2
+[INFO DPL-0008] Fixed instances area within core: 5754.27 um^2
+[INFO DPL-0009] Utilization: 46.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 13894 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         10 |         2 |         8
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.03s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                  56
+total displacement          1.8 u
+average displacement        0.0 u
+max displacement            1.8 u
+original HPWL          295271.4 u
+legalized HPWL         295271.4 u
+delta HPWL                    0 %
+
+[ERROR STA-0564] report_cts positional arguments not supported.
+Design area 161410 um^2 46% utilization.
+wns max 0.00
+tns max 0.00
+worst slack max 0.07
+worst slack min 0.20
+STAGE 3 (clock tree) DONE
