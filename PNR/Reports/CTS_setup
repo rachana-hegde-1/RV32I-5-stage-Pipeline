@@ -1,0 +1,73 @@
+Startpoint: u_ex_mem/_146_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ex_mem/_182_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock source latency
+   0.000    0.000 ^ clk (in)
+   0.230    0.230 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.285    0.514 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.240    0.754 ^ clkbuf_5_1__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.173    0.927 ^ clkbuf_leaf_7_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000    0.928 ^ u_ex_mem/_146_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.349    1.277 v u_ex_mem/_146_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.514    1.791 v u_forwarding/_30_/X (sky130_fd_sc_hd__or4_1)
+   0.259    2.049 ^ u_forwarding/_31_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.110    2.160 v u_forwarding/_45_/Y (sky130_fd_sc_hd__nor4_2)
+   0.184    2.343 ^ u_forwarding/_55_/Y (sky130_fd_sc_hd__nor3_2)
+   0.171    2.515 ^ u_forward_mux_b/place682/X (sky130_fd_sc_hd__buf_4)
+   0.056    2.571 v u_forward_mux_b/_34_/X (sky130_fd_sc_hd__lpflow_isobufsrc_2)
+   0.371    2.942 v u_forward_mux_b/_39_/X (sky130_fd_sc_hd__a221o_1)
+   0.332    3.274 v u_alu_src/_01_/X (sky130_fd_sc_hd__mux2_1)
+   0.200    3.475 v u_alu/_379_/X (sky130_fd_sc_hd__xor2_1)
+   0.398    3.873 v u_alu/_388_/X (sky130_fd_sc_hd__maj3_1)
+   0.384    4.257 v u_alu/_398_/X (sky130_fd_sc_hd__maj3_1)
+   0.377    4.634 v u_alu/_408_/X (sky130_fd_sc_hd__maj3_1)
+   0.387    5.021 v u_alu/_419_/X (sky130_fd_sc_hd__maj3_1)
+   0.371    5.393 v u_alu/_430_/X (sky130_fd_sc_hd__maj3_1)
+   0.382    5.775 v u_alu/_441_/X (sky130_fd_sc_hd__maj3_1)
+   0.394    6.169 v u_alu/_452_/X (sky130_fd_sc_hd__maj3_1)
+   0.340    6.510 ^ u_alu/_484_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.140    6.649 v u_alu/_491_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.395    7.044 v u_alu/_502_/X (sky130_fd_sc_hd__maj3_1)
+   0.263    7.307 ^ u_alu/_534_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.194    7.501 v u_alu/_560_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.327    7.828 ^ u_alu/_584_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.172    8.000 ^ u_alu/place622/X (sky130_fd_sc_hd__buf_4)
+   0.157    8.157 v u_alu/_612_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.387    8.544 ^ u_alu/_634_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.229    8.773 v u_alu/_657_/Y (sky130_fd_sc_hd__o311ai_0)
+   0.299    9.072 ^ u_alu/_664_/Y (sky130_fd_sc_hd__a32oi_1)
+   0.193    9.265 ^ u_alu/_675_/X (sky130_fd_sc_hd__o21a_1)
+   0.142    9.407 v u_alu/_708_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.253    9.660 ^ u_alu/_715_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.176    9.835 ^ u_alu/_728_/X (sky130_fd_sc_hd__o21a_1)
+   0.060    9.895 v u_alu/_735_/Y (sky130_fd_sc_hd__nor2_1)
+   0.288   10.183 v u_alu/_745_/X (sky130_fd_sc_hd__o31a_1)
+   0.176   10.358 v u_alu/_749_/X (sky130_fd_sc_hd__a21o_1)
+   0.120   10.478 v u_ex_mem/_109_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.000   10.478 v u_ex_mem/_182_/D (sky130_fd_sc_hd__dfxtp_1)
+           10.478   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock source latency
+   0.000   10.000 ^ clk (in)
+   0.230   10.230 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.285   10.514 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.245   10.759 ^ clkbuf_5_4__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.174   10.933 ^ clkbuf_leaf_309_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001   10.934 ^ u_ex_mem/_182_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.250   10.684   clock uncertainty
+   0.000   10.684   clock reconvergence pessimism
+  -0.137   10.547   library setup time
+           10.547   data required time
+-----------------------------------------------------------
+           10.547   data required time
+          -10.478   data arrival time
+-----------------------------------------------------------
+            0.068   slack (MET)
+
+
