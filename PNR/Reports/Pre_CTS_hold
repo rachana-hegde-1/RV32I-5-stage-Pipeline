@@ -1,0 +1,29 @@
+Startpoint: u_id_ex/_248_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ex_mem/_186_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ u_id_ex/_248_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.323    0.323 v u_id_ex/_248_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.114    0.437 v u_ex_mem/_113_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.000    0.437 v u_ex_mem/_186_/D (sky130_fd_sc_hd__dfxtp_1)
+            0.437   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.250    0.250   clock uncertainty
+   0.000    0.250   clock reconvergence pessimism
+            0.250 ^ u_ex_mem/_186_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.024    0.226   library hold time
+            0.226   data required time
+-----------------------------------------------------------
+            0.226   data required time
+           -0.437   data arrival time
+-----------------------------------------------------------
+            0.211   slack (MET)
+
+
