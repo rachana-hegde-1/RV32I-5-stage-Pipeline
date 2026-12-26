@@ -1,0 +1,41 @@
+# Shared helpers for every stage.
+proc env_get {name} {
+    if {![info exists ::env($name)]} { error "environment variable $name is not set (source config.sh)" }
+    return $::env($name)
+}
+
+# Technology + library: needed in every stage because an .odb file stores
+# geometry/netlist but not the timing libraries or the SDC.
+proc load_platform {} {
+    read_lef     [env_get TECH_LEF]
+    read_lef     [env_get SC_LEF]
+    read_liberty [env_get LIB_FILE]
+}
+
+# Resume from the previous stage's database + constraints.
+proc load_stage {name} {
+    load_platform
+    read_db  [file join [env_get RESULTS_DIR] ${name}.odb]
+    read_sdc [file join [env_get RESULTS_DIR] ${name}.sdc]
+}
+
+# Save database, constraints and a DEF for viewing/hand-off.
+proc save_stage {name} {
+    set r [env_get RESULTS_DIR]
+    write_db  [file join $r ${name}.odb]
+    write_sdc [file join $r ${name}.sdc]
+    write_def [file join $r ${name}.def]
+}
+
+# Standard report bundle.
+proc report_bundle {tag} {
+    set d [env_get REPORTS_DIR]
+    report_design_area
+    report_checks -path_delay max -format full_clock_expanded -digits 3 > [file join $d ${tag}_setup.rpt]
+    report_checks -path_delay min -format full_clock_expanded -digits 3 > [file join $d ${tag}_hold.rpt]
+    report_wns
+    report_tns
+    report_worst_slack -max
+    report_worst_slack -min
+    report_power > [file join $d ${tag}_power.rpt]
+}
