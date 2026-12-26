@@ -1,0 +1,42 @@
+# ===========================================================================
+# Stage 1 - FLOORPLAN + POWER GRID
+#   netlist -> die/core area -> tracks -> random pin spots -> tap cells -> PDN
+# ===========================================================================
+source [file join $::env(SCRIPTS_DIR) common.tcl]
+set P [env_get PLATFORM_DIR]
+
+load_platform
+read_verilog [env_get NETLIST]
+link_design  [env_get DESIGN_NAME]
+read_sdc     [env_get SDC_FILE]
+
+# ---- die and core -------------------------------------------------------
+# Utilization mode: OpenROAD sums the cell areas and sizes the core so that
+# cells fill CORE_UTILIZATION percent of it.
+initialize_floorplan \
+    -utilization  [env_get CORE_UTILIZATION] \
+    -aspect_ratio [env_get CORE_ASPECT_RATIO] \
+    -core_space   [env_get CORE_MARGIN] \
+    -site         [env_get PLACE_SITE]
+
+# Routing tracks for every metal layer (pitches come from the platform).
+source $P/make_tracks.tcl
+
+# Power/ground nets: connect VPWR/VGND/VPB/VNB pins of every cell to VDD/VSS.
+source $P/global_connect.tcl
+
+# Temporary pin positions. Final pin placement happens after global placement,
+# when cell locations are known (stage 2).
+place_pins -hor_layers [env_get IO_PLACER_H] -ver_layers [env_get IO_PLACER_V] -random
+
+# ---- tap cells (well/substrate ties every 14 um) ------------------------
+source $P/tapcell.tcl
+
+# ---- power distribution network ----------------------------------------
+global_connect
+source $P/pdn.tcl            ;# met1 rails + met4/met5 stripes
+pdngen
+
+report_design_area
+save_stage 1_floorplan
+puts "STAGE 1 (floorplan + PDN) DONE"
