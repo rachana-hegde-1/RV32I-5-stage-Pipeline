@@ -1,0 +1,35 @@
+# ===========================================================================
+# Stage 2 - PLACEMENT
+#   global placement -> final pin placement -> global placement (timing +
+#   routability driven) -> buffering/resizing -> legal detailed placement
+# ===========================================================================
+source [file join $::env(SCRIPTS_DIR) common.tcl]
+set P [env_get PLATFORM_DIR]
+set density [env_get PLACE_DENSITY]
+
+load_stage 1_floorplan
+source $P/setRC.tcl                 ;# wire R/C per layer for parasitic estimates
+
+# 1) Quick placement ignoring I/O pins, so pins can be put near their logic.
+global_placement -skip_io -density $density
+
+# 2) Final I/O pin placement from the cell locations just found.
+place_pins -hor_layers [env_get IO_PLACER_H] -ver_layers [env_get IO_PLACER_V]
+
+# 3) Real global placement, now steering by timing and routing congestion.
+global_placement -density $density -routability_driven -timing_driven
+
+# 4) Fix max-slew / max-cap / max-fanout violations and long wires by buffering.
+estimate_parasitics -placement
+repair_tie_fanout sky130_fd_sc_hd__conb_1/HI
+repair_tie_fanout sky130_fd_sc_hd__conb_1/LO
+repair_design
+
+# 5) Snap every cell onto a legal site, no overlaps.
+detailed_placement
+check_placement -verbose
+
+estimate_parasitics -placement
+report_bundle 2_place
+save_stage 2_place
+puts "STAGE 2 (placement) DONE"
