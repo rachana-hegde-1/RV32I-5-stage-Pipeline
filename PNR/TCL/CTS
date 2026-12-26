@@ -1,0 +1,44 @@
+# ===========================================================================
+# Stage 3 - CLOCK TREE SYNTHESIS
+#   build the buffer tree for clk -> switch to propagated clocks -> legalize
+#   -> fix setup/hold with the real clock tree -> report skew
+# ===========================================================================
+source [file join $::env(SCRIPTS_DIR) common.tcl]
+set P [env_get PLATFORM_DIR]
+
+load_stage 2_place
+source $P/setRC.tcl
+source $P/fastroute.tcl             ;# restricts clock routing to met3-met5
+
+# Before CTS the clock is ideal (zero latency); the baseline numbers are the
+# 'before' picture for the report.
+estimate_parasitics -placement
+report_bundle 3_pre_cts
+report_clock_skew > [file join [env_get REPORTS_DIR] 3_pre_cts_skew.rpt]
+
+# ---- build the tree -----------------------------------------------------
+clock_tree_synthesis \
+    -root_buf    [env_get CTS_ROOT_BUF] \
+    -buf_list    [env_get CTS_BUF_LIST] \
+    -sink_clustering_enable
+
+# From now on timing uses the REAL clock arrival at each flop.
+set_propagated_clock [all_clocks]
+
+detailed_placement
+check_placement -verbose
+
+# ---- repair timing on top of the real tree ------------------------------
+estimate_parasitics -placement
+repair_timing -setup -hold -verbose
+detailed_placement
+check_placement -verbose
+
+# ---- reports ------------------------------------------------------------
+estimate_parasitics -placement
+catch { report_cts > [file join [env_get REPORTS_DIR] 3_cts_tree.rpt] }
+report_clock_skew > [file join [env_get REPORTS_DIR] 3_cts_skew.rpt]
+report_bundle 3_cts
+
+save_stage 3_cts
+puts "STAGE 3 (clock tree) DONE"
