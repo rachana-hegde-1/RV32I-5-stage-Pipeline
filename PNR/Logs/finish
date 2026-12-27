@@ -1,0 +1,23 @@
+[INFO ODB-0227] LEF file: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO DPL-0001] Placed 29161 filler instances.
+Design area 161440 um^2 46% utilization.
+Cell type report:                       Count        Area
+  Fill cell                             29161   188265.56
+  Tap cell                               4599     5754.27
+  Antenna cell                             12       30.03
+  Buffer                                    1        5.00
+  Clock buffer                            441     9579.19
+  Timing Repair Buffer                    369     2800.19
+  Inverter                                 38      142.64
+  Clock inverter                          184     1589.02
+  Sequential cell                        3432    99469.15
+  Multi-Input combinational cell         4830    42070.35
+  Total                                 43067   349705.40
+NOTE: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/rcx_patterns.rules not found; using estimated parasitics instead
+Design area 161440 um^2 46% utilization.
+wns max 0.00
+tns max 0.00
+worst slack max 0.07
+worst slack min 0.20
+STAGE 5 (finish) DONE
