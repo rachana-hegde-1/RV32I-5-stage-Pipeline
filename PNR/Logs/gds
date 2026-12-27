@@ -1,0 +1,4 @@
+[INFO] Reporting cells prior to loading DEF ...
+	/mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/platform/sky130hd/gds/sky130_fd_sc_hd.gds
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
