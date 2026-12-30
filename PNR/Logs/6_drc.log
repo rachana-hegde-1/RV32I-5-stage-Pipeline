@@ -1,0 +1,6 @@
+Reading /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/results/riscv_top.gds ..
+    1.4s DRC section
+    1.4s BEOL section
+  190.3s OFFGRID-ANGLES section
+  194.5s Writing report database: /mnt/c/Users/shaik/Downloads/rv32i/rv32i/synth/openroad/reports/6_drc.lyrdb ..
+  194.5s Total violations: 0
